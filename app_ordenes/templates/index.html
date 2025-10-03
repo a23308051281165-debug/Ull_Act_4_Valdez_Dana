@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Lista de Órdenes | {{ nombre_negocio }}</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        h1 { color: #333; }
+        table { width: 60%; border-collapse: collapse; margin-top: 20px; }
+        th, td { border: 1px solid #ddd; padding: 10px; text-align: left; }
+        th { background-color: #f2f2f2; color: #333; }
+        tr:nth-child(even) { background-color: #f9f9f9; }
+    </style>
+</head>
+<body>
+
+    <h1>Órdenes del Negocio: Pasteleria</h1>
+
+    {% if lista_ordenes %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID de Orden</th>
+                    <th>Cliente</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for orden in lista_ordenes %}
+                <tr>
+                    <td>**{{ orden.id_orden }}**</td>
+                    <td>{{ orden.cliente }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p>No hay órdenes disponibles en este momento.</p>
+    {% endif %}
+
+    <p>Total de órdenes: {{ lista_ordenes|length }}</p>
+
+</body>
+</html>
